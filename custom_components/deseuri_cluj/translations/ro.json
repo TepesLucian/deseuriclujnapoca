@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Caută strada",
+        "description": "Scrie numele străzii sau o parte din el, de exemplu `Dorobantilor` sau `Str. Orăștiei`. Programul este preluat de pe e-primariaclujnapoca.ro/deseuri.",
+        "data": {
+          "street": "Stradă"
+        }
+      },
+      "pick": {
+        "title": "Alege programul",
+        "description": "{count} rezultate. Casele și blocurile au programe diferite, iar unele străzi sunt împărțite în tronsoane cu zile proprii; alege varianta ale cărei zile corespund colectărilor de pe strada ta.",
+        "data": {
+          "row": "Program"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nu s-a putut accesa e-primariaclujnapoca.ro. Încearcă mai târziu.",
+      "unknown": "Site-ul a răspuns neașteptat.",
+      "no_results": "Nicio stradă nu se potrivește. Încearcă o parte mai scurtă din nume.",
+      "too_many_results": "Prea multe rezultate. Scrie mai mult din nume.",
+      "query_too_short": "Scrie cel puțin 3 litere."
+    },
+    "abort": {
+      "already_configured": "Strada este deja configurată.",
+      "cannot_connect": "Nu s-a putut accesa e-primariaclujnapoca.ro. Încearcă mai târziu."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "residual": {
+        "name": "Deșeu rezidual"
+      },
+      "paper": {
+        "name": "Hârtie și carton"
+      },
+      "plastic": {
+        "name": "Plastic și metal"
+      },
+      "glass": {
+        "name": "Sticlă"
+      }
+    },
+    "event": {
+      "schedule_change": {
+        "name": "Schimbare program",
+        "state_attributes": {
+          "event_type": {
+            "name": "Tip eveniment",
+            "state": {
+              "schedule_changed": "Program schimbat"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni",
+        "description": "Cât de des se verifică programul străzii pe e-primariaclujnapoca.ro. Calendarele și declanșatorul de schimbare a programului se actualizează după fiecare verificare. Primăria schimbă rar programul, așa că o dată pe zi (24 de ore) este suficient.",
+        "data": {
+          "update_interval_hours": "Verifică la fiecare (ore)"
+        },
+        "data_description": {
+          "update_interval_hours": "Între 1 și 168 de ore (o săptămână). Implicit: 24."
+        }
+      }
+    }
+  }
+}

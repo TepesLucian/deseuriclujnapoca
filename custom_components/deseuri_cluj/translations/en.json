@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find your street",
+        "description": "Type your street name or part of it, for example `Dorobantilor` or `Str. Orăștiei`. The schedule comes from e-primariaclujnapoca.ro/deseuri.",
+        "data": {
+          "street": "Street"
+        }
+      },
+      "pick": {
+        "title": "Pick your schedule",
+        "description": "{count} results. Houses and apartment blocks have different schedules, and some streets are split into parts with their own days; pick the one whose days match the collections on your street.",
+        "data": {
+          "row": "Schedule"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach e-primariaclujnapoca.ro. Try again later.",
+      "unknown": "The site returned something unexpected.",
+      "no_results": "No street matches that name. Try a shorter part of it.",
+      "too_many_results": "Too many streets match. Type more of the name.",
+      "query_too_short": "Type at least 3 letters."
+    },
+    "abort": {
+      "already_configured": "This street is already set up.",
+      "cannot_connect": "Could not reach e-primariaclujnapoca.ro. Try again later."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "residual": {
+        "name": "Residual waste"
+      },
+      "paper": {
+        "name": "Paper and cardboard"
+      },
+      "plastic": {
+        "name": "Plastic and metal"
+      },
+      "glass": {
+        "name": "Glass"
+      }
+    },
+    "event": {
+      "schedule_change": {
+        "name": "Schedule change",
+        "state_attributes": {
+          "event_type": {
+            "name": "Event type",
+            "state": {
+              "schedule_changed": "Schedule changed"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "How often to check e-primariaclujnapoca.ro for this street's schedule. The calendars and the schedule change trigger update after each check. The city rarely changes schedules, so once a day (24 hours) is plenty.",
+        "data": {
+          "update_interval_hours": "Check every (hours)"
+        },
+        "data_description": {
+          "update_interval_hours": "Between 1 and 168 hours (one week). Default: 24."
+        }
+      }
+    }
+  }
+}
