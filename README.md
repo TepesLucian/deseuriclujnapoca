@@ -5,6 +5,10 @@
 <h1 align="center">Deșeuri Cluj-Napoca for Home Assistant</h1>
 
 <p align="center">
+  <b>English</b> | <a href="README.ro.md">Română</a>
+</p>
+
+<p align="center">
   See which days your street's garbage and recycling are collected in Cluj-Napoca, in the Home Assistant calendar.
 </p>
 
