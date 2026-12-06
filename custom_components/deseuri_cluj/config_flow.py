@@ -193,20 +193,16 @@ class DeseuriOptionsFlow(OptionsFlow):
         )
 
 
+# Short stream names for the row picker, in residual, paper, plastic, glass order.
+_ROW_STREAMS: dict[str, tuple[str, str, str, str]] = {
+    "en": ("residual", "paper", "plastic", "glass"),
+    "ro": ("rezidual", "carton", "plastic", "sticlă"),
+    "hu": ("vegyes", "papír", "műanyag", "üveg"),
+}
+
+
 def _row_label(row: ScheduleRow, language: str) -> str:
     client = CLIENT_TYPE_LABELS[language].get(row.client_type, row.client_type)
-    if language == "ro":
-        parts = (
-            f"rezidual {row.residual_days}",
-            f"carton {row.paper_days}",
-            f"plastic {row.plastic_days}",
-            f"sticlă {row.glass_days}",
-        )
-    else:
-        parts = (
-            f"residual {row.residual_days}",
-            f"paper {row.paper_days}",
-            f"plastic {row.plastic_days}",
-            f"glass {row.glass_days}",
-        )
+    days = (row.residual_days, row.paper_days, row.plastic_days, row.glass_days)
+    parts = (f"{name} {day}" for name, day in zip(_ROW_STREAMS[language], days, strict=True))
     return f"{row.street} — {client} — " + " · ".join(parts)

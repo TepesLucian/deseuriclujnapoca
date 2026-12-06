@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 from datetime import timedelta
+import json
+from pathlib import Path
 
 from freezegun.api import FrozenDateTimeFactory
 from pytest_homeassistant_custom_component.common import (
@@ -20,6 +22,8 @@ from custom_components.deseuri_cluj.diagnostics import async_get_config_entry_di
 from .conftest import FakeSite, row
 
 AddEntry = Callable[..., Awaitable[MockConfigEntry]]
+
+MANIFEST = Path(__file__).parents[1] / "custom_components" / "deseuri_cluj" / "manifest.json"
 
 
 async def test_diagnostics(
@@ -45,7 +49,7 @@ async def test_diagnostics(
     entry = await add_entry("Str. Test", "CS", 0)
 
     diag = await async_get_config_entry_diagnostics(hass, entry)
-    assert diag["integration_version"] == "0.1.0"
+    assert diag["integration_version"] == json.loads(MANIFEST.read_text())["version"]
     assert diag["entry"] == {
         "title": "Str. Test (CS)",
         "data": {"street": "Str. Test", "client_type": "CS", "variant": 0},

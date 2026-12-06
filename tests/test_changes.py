@@ -19,6 +19,7 @@ def test_one_day_changed() -> None:
     assert change.streams == [Stream.GLASS]
     assert change.summary("en") == "Glass: Miercuri 1-3 → Joi 2-4"
     assert change.summary("ro") == "Sticlă: Miercuri 1-3 → Joi 2-4"
+    assert change.summary("hu") == "Üveg: Miercuri 1-3 → Joi 2-4"
 
 
 def test_recycling_shift_affects_three_streams() -> None:
@@ -48,6 +49,7 @@ def test_day_added_or_removed() -> None:
     assert added.summary("en") == "Glass: (none) → Vineri"
     removed = compare(row(glass="Vineri"), row(glass=""))
     assert removed.summary("ro") == "Sticlă: Vineri → (nimic)"
+    assert removed.summary("hu") == "Üveg: Vineri → (nincs)"
 
 
 def test_event_data() -> None:

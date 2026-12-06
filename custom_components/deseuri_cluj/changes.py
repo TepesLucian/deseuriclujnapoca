@@ -35,9 +35,17 @@ FIELD_LABELS: dict[str, dict[str, str]] = {
         "glass_days": "Sticlă",
         "recycling_shift": "Interval reciclabile",
     },
+    "hu": {
+        "residual_days": "Vegyes hulladék",
+        "residual_shift": "Vegyes hulladék időpontja",
+        "paper_days": "Papír és karton",
+        "plastic_days": "Műanyag és fém",
+        "glass_days": "Üveg",
+        "recycling_shift": "Szelektív hulladék időpontja",
+    },
 }
 
-EMPTY = {"en": "(none)", "ro": "(nimic)"}
+EMPTY = {"en": "(none)", "ro": "(nimic)", "hu": "(nincs)"}
 
 
 @dataclass(frozen=True)

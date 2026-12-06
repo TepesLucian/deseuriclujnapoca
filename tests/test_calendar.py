@@ -98,6 +98,19 @@ async def test_calendars_are_named_in_romanian(
     ]
 
 
+async def test_calendars_are_named_in_hungarian(
+    hass: HomeAssistant, setup_row
+) -> None:
+    hass.config.language = "hu"
+    await setup_row()
+    assert sorted(hass.states.async_entity_ids("calendar")) == [
+        "calendar.str_test_cs_muanyag_es_fem",
+        "calendar.str_test_cs_papir_es_karton",
+        "calendar.str_test_cs_uveg",
+        "calendar.str_test_cs_vegyes_hulladek",
+    ]
+
+
 # --- timed events (shift with hours) -----------------------------------------------
 
 
@@ -330,6 +343,7 @@ async def test_schedule_stays_in_cluj_time(
     [
         ("en", ["Residual waste", "Paper and cardboard", "Plastic and metal", "Glass"]),
         ("ro", ["Deșeu rezidual", "Hârtie și carton", "Plastic și metal", "Sticlă"]),
+        ("hu", ["Vegyes hulladék", "Papír és karton", "Műanyag és fém", "Üveg"]),
         ("de", ["Residual waste", "Paper and cardboard", "Plastic and metal", "Glass"]),
     ],
 )

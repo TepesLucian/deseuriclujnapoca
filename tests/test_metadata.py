@@ -15,6 +15,7 @@ from custom_components.deseuri_cluj.const import (
     CLIENT_TYPE_LABELS,
     DOMAIN,
     EVENT_TITLES,
+    LANGUAGES,
     Stream,
     lang,
 )
@@ -89,14 +90,14 @@ def test_english_translation_matches_strings() -> None:
     assert load(INTEGRATION / "translations" / "en.json") == load(INTEGRATION / "strings.json")
 
 
-@pytest.mark.parametrize("language", ["ro"])
+@pytest.mark.parametrize("language", ["ro", "hu"])
 def test_translation_has_same_keys(language: str) -> None:
     english = load(INTEGRATION / "strings.json")
     other = load(INTEGRATION / "translations" / f"{language}.json")
     assert keys(other) == keys(english)
 
 
-@pytest.mark.parametrize("language", ["en", "ro"])
+@pytest.mark.parametrize("language", ["en", "ro", "hu"])
 def test_translation_placeholders_match(language: str) -> None:
     english = leaves(load(INTEGRATION / "strings.json"))
     other = leaves(load(INTEGRATION / "translations" / f"{language}.json"))
@@ -130,7 +131,11 @@ def test_flow_steps_are_translated() -> None:
 def test_options_field_is_translated() -> None:
     from custom_components.deseuri_cluj.const import CONF_UPDATE_INTERVAL
 
-    for path in (INTEGRATION / "strings.json", INTEGRATION / "translations" / "ro.json"):
+    for path in (
+        INTEGRATION / "strings.json",
+        INTEGRATION / "translations" / "ro.json",
+        INTEGRATION / "translations" / "hu.json",
+    ):
         step = load(path)["options"]["step"]["init"]
         assert set(step["data"]) == {CONF_UPDATE_INTERVAL}
         assert set(step["data_description"]) == {CONF_UPDATE_INTERVAL}
@@ -141,10 +146,28 @@ def test_options_field_is_translated() -> None:
 
 @pytest.mark.parametrize(
     ("language", "expected"),
-    [("ro", "ro"), ("ro-RO", "ro"), ("RO", "ro"), ("en", "en"), ("de", "en"), ("", "en"), (None, "en")],
+    [
+        ("ro", "ro"),
+        ("ro-RO", "ro"),
+        ("RO", "ro"),
+        ("hu", "hu"),
+        ("hu-HU", "hu"),
+        ("en", "en"),
+        ("en-GB", "en"),
+        ("de", "en"),
+        ("r", "en"),
+        ("", "en"),
+        (None, "en"),
+    ],
 )
 def test_lang(language: str | None, expected: str) -> None:
     assert lang(language) == expected
+
+
+def test_every_language_has_its_strings() -> None:
+    assert set(EVENT_TITLES) == set(CLIENT_TYPE_LABELS) == set(LANGUAGES)
+    for language in LANGUAGES:
+        assert (INTEGRATION / "translations" / f"{language}.json").is_file()
 
 
 def test_event_titles_cover_every_stream() -> None:

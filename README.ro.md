@@ -5,7 +5,7 @@
 <h1 align="center">Deșeuri Cluj-Napoca pentru Home Assistant</h1>
 
 <p align="center">
-  <a href="README.md">English</a> | <b>Română</b>
+  <a href="README.md">English</a> | <b>Română</b> | <a href="README.hu.md">Magyar</a>
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@
 - **Mereu la zi:** programul este verificat o dată pe zi, așa că schimbările făcute de primărie apar singure. Poți [schimba cât de des](#opțiuni), de la o dată pe oră la o dată pe săptămână.
 - **Te anunță când se schimbă programul:** o entitate de tip eveniment *Schimbare program* și evenimentul `deseuri_cluj_schedule_changed` permit unei automatizări să te anunțe, de exemplu „Sticlă: Miercuri 1-3 → Joi 2-4”. Sunt prinse și schimbările făcute cât timp Home Assistant era oprit.
 - **Funcționează și când site-ul primăriei nu merge:** calendarele păstrează ultimul program cunoscut, site-ul este verificat din nou după 30 de minute, iar fiecare problemă este scrisă o singură dată în jurnal, cu motivul și ce ai de făcut. Fișierul de [diagnostic](#diagnostic) ajută la raportarea problemelor.
-- **Română și engleză:** ecranele de configurare, numele calendarelor și titlurile evenimentelor urmează limba setată în Home Assistant.
+- **Română, engleză și maghiară:** ecranele de configurare, numele calendarelor și titlurile evenimentelor urmează limba setată în Home Assistant.
 - **Confidențialitate:** se trimite doar numele străzii și doar către site-ul primăriei. Fără urmărire, fără alte servere. Vezi [Confidențialitate](#confidențialitate).
 - **Fără cont, fără cheie API, fără pachete Python suplimentare.**
 - **Merge cu declanșatoarele de calendar**, de exemplu „amintește-mi cu o seară înainte de ridicarea sticlei”.
@@ -135,12 +135,12 @@ Poți opri complet verificările automate: meniul ⋮ al străzii → **Opțiuni
 
 Fiecare stradă devine un dispozitiv cu patru entități calendar și o [entitate de tip eveniment](#notificări-la-schimbarea-programului):
 
-| Calendar (română) | Calendar (engleză) | Coloana de pe site |
-| --- | --- | --- |
-| Deșeu rezidual | Residual waste | Zi colectare deseu rezidual |
-| Hârtie și carton | Paper and cardboard | Zi colectare reciclabil - Carton |
-| Plastic și metal | Plastic and metal | Zi colectare reciclabil - Plastic Metal |
-| Sticlă | Glass | Zi colectare reciclabil - Sticla |
+| Calendar (română) | Calendar (engleză) | Calendar (maghiară) | Coloana de pe site |
+| --- | --- | --- | --- |
+| Deșeu rezidual | Residual waste | Vegyes hulladék | Zi colectare deseu rezidual |
+| Hârtie și carton | Paper and cardboard | Papír és karton | Zi colectare reciclabil - Carton |
+| Plastic și metal | Plastic and metal | Műanyag és fém | Zi colectare reciclabil - Plastic Metal |
+| Sticlă | Glass | Üveg | Zi colectare reciclabil - Sticla |
 
 ID-urile entităților sunt formate din numele dispozitivului și depind de limba setată în Home Assistant când ai adăugat strada. Cu Home Assistant în română, pentru *Calea Dorobantilor (case)*:
 
@@ -152,7 +152,7 @@ calendar.calea_dorobantilor_case_sticla
 event.calea_dorobantilor_case_schimbare_program
 ```
 
-Cu Home Assistant în engleză, ID-urile sunt în engleză (de exemplu `calendar.calea_dorobantilor_houses_glass`, vezi [README-ul în engleză](README.md)). Le găsești pe ale tale la **Setări → Dispozitive și servicii → Deșeuri Cluj-Napoca**.
+Cu Home Assistant în engleză sau maghiară, ID-urile sunt în limba respectivă (de exemplu `calendar.calea_dorobantilor_houses_glass` sau `calendar.calea_dorobantilor_hazak_uveg`, vezi [README-ul în engleză](README.md) și [cel în maghiară](README.hu.md)). Le găsești pe ale tale la **Setări → Dispozitive și servicii → Deșeuri Cluj-Napoca**.
 
 **Starea** fiecărui calendar este `on` cât timp are loc o colectare și `off` în rest. Atributele descriu colectarea curentă sau următoarea:
 
@@ -473,7 +473,7 @@ custom_components/deseuri_cluj/
 ├── const.py
 ├── brand/            pictograma și logo-ul (afișate de HA 2026.3+)
 ├── strings.json
-└── translations/     en, ro
+└── translations/     en, ro, hu
 tests/                teste pytest, acoperire 100% a liniilor și ramurilor (test_privacy.py verifică secțiunea Confidențialitate)
 scripts/make_icon.py  redesenează pictogramele
 ```

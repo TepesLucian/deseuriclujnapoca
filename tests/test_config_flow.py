@@ -223,6 +223,17 @@ async def test_romanian_labels(hass: HomeAssistant, site: FakeSite) -> None:
     assert result["title"] == "Str. Orastiei (blocuri)"
 
 
+async def test_hungarian_labels(hass: HomeAssistant, site: FakeSite) -> None:
+    hass.config.language = "hu"
+    result = await _search(hass, "Orastiei")
+    assert _options(result)[0]["label"] == (
+        "Str. Orastiei — házak — vegyes Joi · papír Vineri · "
+        "műanyag Luni · üveg Miercuri 1-3"
+    )
+    result = await _pick(hass, result, 1)
+    assert result["title"] == "Str. Orastiei (tömbházak)"
+
+
 @pytest.mark.parametrize("query", ["Str. Orastiei", "Str. Orăștiei", "str orastiei"])
 async def test_query_with_prefix(hass: HomeAssistant, site: FakeSite, query: str) -> None:
     """The site ignores prefixes, so "Str. Orastiei" is retried as "Orastiei"."""

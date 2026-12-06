@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Keresd meg az utcádat",
+        "description": "Írd be az utca nevét vagy annak egy részét, például `Dorobantilor` vagy `Str. Orăștiei`. A szállítási rend az e-primariaclujnapoca.ro/deseuri oldalról származik.",
+        "data": {
+          "street": "Utca"
+        }
+      },
+      "pick": {
+        "title": "Válaszd ki a szállítási rendet",
+        "description": "{count} találat. A házaknak és a tömbházaknak más a szállítási rendje, és egyes utcák saját napokkal rendelkező szakaszokra vannak osztva; azt válaszd, amelynek a napjai megegyeznek az utcádban látott elszállításokkal.",
+        "data": {
+          "row": "Szállítási rend"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Az e-primariaclujnapoca.ro nem érhető el. Próbáld újra később.",
+      "unknown": "Az oldal váratlan választ adott.",
+      "no_results": "Egyetlen utca sem felel meg ennek a névnek. Próbáld a név egy rövidebb részével.",
+      "too_many_results": "Túl sok utca felel meg. Írj be többet a névből.",
+      "query_too_short": "Írj be legalább 3 betűt."
+    },
+    "abort": {
+      "already_configured": "Ez az utca már be van állítva.",
+      "cannot_connect": "Az e-primariaclujnapoca.ro nem érhető el. Próbáld újra később."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "residual": {
+        "name": "Vegyes hulladék"
+      },
+      "paper": {
+        "name": "Papír és karton"
+      },
+      "plastic": {
+        "name": "Műanyag és fém"
+      },
+      "glass": {
+        "name": "Üveg"
+      }
+    },
+    "event": {
+      "schedule_change": {
+        "name": "Szállítási rend változása",
+        "state_attributes": {
+          "event_type": {
+            "name": "Esemény típusa",
+            "state": {
+              "schedule_changed": "Szállítási rend megváltozott"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "description": "Milyen gyakran ellenőrizze az e-primariaclujnapoca.ro oldalon ennek az utcának a szállítási rendjét. A naptárak és a szállítási rend változását jelző eseményindító minden ellenőrzés után frissülnek. A polgármesteri hivatal ritkán módosítja a szállítási rendet, így naponta egyszer (24 óra) bőven elég.",
+        "data": {
+          "update_interval_hours": "Ellenőrzés gyakorisága (óra)"
+        },
+        "data_description": {
+          "update_interval_hours": "1 és 168 óra (egy hét) között. Alapértelmezés: 24."
+        }
+      }
+    }
+  }
+}

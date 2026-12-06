@@ -146,6 +146,23 @@ async def test_romanian_summary(
     )
 
 
+async def test_hungarian_summary(
+    hass: HomeAssistant,
+    fake: FakeSite,
+    add_entry: AddEntry,
+    changed_events,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    hass.config.language = "hu"
+    await add_entry("Str. Test", "CS", 0)
+    fake.rows = [row(street="Str. Test", glass="")]
+    await refresh(hass, freezer)
+    assert changed_events[0].data["summary"] == "Üveg: Miercuri 1-3 → (nincs)"
+    assert hass.states.get(
+        "event.str_test_cs_szallitasi_rend_valtozasa"
+    ).attributes["summary"] == "Üveg: Miercuri 1-3 → (nincs)"
+
+
 async def test_outage_is_not_a_change(
     hass: HomeAssistant,
     fake: FakeSite,

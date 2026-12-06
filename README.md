@@ -5,7 +5,7 @@
 <h1 align="center">Deșeuri Cluj-Napoca for Home Assistant</h1>
 
 <p align="center">
-  <b>English</b> | <a href="README.ro.md">Română</a>
+  <b>English</b> | <a href="README.ro.md">Română</a> | <a href="README.hu.md">Magyar</a>
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@
 - **Stays up to date:** the schedule is re-read once a day, so changes the city makes show up on their own. You can [change how often](#options), from every hour to once a week.
 - **Tells you when the schedule changes:** a *Schedule change* event entity and a `deseuri_cluj_schedule_changed` event let an automation notify you, e.g. "Glass: Miercuri 1-3 → Joi 2-4". Changes made while Home Assistant was off are caught too.
 - **Keeps working when the city's site is down:** the calendars keep the last known schedule, the site is asked again after 30 minutes, and each problem is logged once with a clear reason and what to do. A [diagnostics download](#diagnostics) helps with bug reports.
-- **English and Romanian:** setup screens, calendar names and event titles follow your Home Assistant language.
+- **English, Romanian and Hungarian:** setup screens, calendar names and event titles follow your Home Assistant language.
 - **Private:** only the street name is sent, and only to the city's own site. No tracking, no other servers. See [Privacy](#privacy).
 - **No account, no API key, no extra Python packages.**
 - **Works with calendar triggers**, e.g. "remind me the evening before glass collection".
@@ -135,12 +135,12 @@ You can also pause automatic checks entirely: open the street's ⋮ menu → **S
 
 Each street becomes a device with four calendar entities and one [event entity](#schedule-change-notifications):
 
-| Calendar (English) | Calendar (Romanian) | Site column |
-| --- | --- | --- |
-| Residual waste | Deșeu rezidual | Zi colectare deseu rezidual |
-| Paper and cardboard | Hârtie și carton | Zi colectare reciclabil - Carton |
-| Plastic and metal | Plastic și metal | Zi colectare reciclabil - Plastic Metal |
-| Glass | Sticlă | Zi colectare reciclabil - Sticla |
+| Calendar (English) | Calendar (Romanian) | Calendar (Hungarian) | Site column |
+| --- | --- | --- | --- |
+| Residual waste | Deșeu rezidual | Vegyes hulladék | Zi colectare deseu rezidual |
+| Paper and cardboard | Hârtie și carton | Papír és karton | Zi colectare reciclabil - Carton |
+| Plastic and metal | Plastic și metal | Műanyag és fém | Zi colectare reciclabil - Plastic Metal |
+| Glass | Sticlă | Üveg | Zi colectare reciclabil - Sticla |
 
 Entity IDs are built from the device name, e.g. for *Calea Dorobantilor (houses)*:
 
@@ -152,7 +152,7 @@ calendar.calea_dorobantilor_houses_glass
 event.calea_dorobantilor_houses_schedule_change
 ```
 
-Look for yours under **Settings → Devices & services → Deșeuri Cluj-Napoca**.
+These are the IDs with Home Assistant in English. They are built when you add the street, in Home Assistant's language at the time, so in Romanian or Hungarian they look different (e.g. `calendar.calea_dorobantilor_case_sticla` or `calendar.calea_dorobantilor_hazak_uveg`; see the [Romanian](README.ro.md) and [Hungarian](README.hu.md) READMEs). Look for yours under **Settings → Devices & services → Deșeuri Cluj-Napoca**.
 
 Each calendar's **state** is `on` while a collection is happening and `off` otherwise. Its attributes describe the current or next collection:
 
@@ -176,7 +176,7 @@ Each calendar's **state** is `on` while a collection is happening and `off` othe
 
 At every check ([once a day by default](#options)), the integration compares the site's schedule for your street with the last one it saw. If anything differs, it:
 
-1. Fires the street's **Schedule change** event entity (`event.<street>_schedule_change`, *Schimbare program* in Romanian). Its state becomes the time of the change, and its attributes describe what changed.
+1. Fires the street's **Schedule change** event entity (`event.<street>_schedule_change`, *Schimbare program* in Romanian, *Szállítási rend változása* in Hungarian). Its state becomes the time of the change, and its attributes describe what changed.
 2. Fires a **`deseuri_cluj_schedule_changed`** event on the Home Assistant event bus, for YAML automations that watch every street at once.
 3. Writes the change to the log (info level).
 
@@ -473,7 +473,7 @@ custom_components/deseuri_cluj/
 ├── const.py
 ├── brand/            icon and logo (shown by HA 2026.3+)
 ├── strings.json
-└── translations/     en, ro
+└── translations/     en, ro, hu
 tests/                pytest suite, 100% line and branch coverage (test_privacy.py backs the Privacy section)
 scripts/make_icon.py  redraws the brand images
 ```

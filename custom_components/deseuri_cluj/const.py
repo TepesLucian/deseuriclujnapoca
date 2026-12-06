@@ -56,11 +56,18 @@ EVENT_TITLES: dict[str, dict[Stream, str]] = {
         Stream.PLASTIC: "Plastic and metal",
         Stream.GLASS: "Glass",
     },
+    "hu": {
+        Stream.RESIDUAL: "Vegyes hulladék",
+        Stream.PAPER: "Papír és karton",
+        Stream.PLASTIC: "Műanyag és fém",
+        Stream.GLASS: "Üveg",
+    },
 }
 
 CLIENT_TYPE_LABELS: dict[str, dict[str, str]] = {
     "ro": {CLIENT_TYPE_HOUSE: "case", CLIENT_TYPE_BLOCK: "blocuri"},
     "en": {CLIENT_TYPE_HOUSE: "houses", CLIENT_TYPE_BLOCK: "apartment blocks"},
+    "hu": {CLIENT_TYPE_HOUSE: "házak", CLIENT_TYPE_BLOCK: "tömbházak"},
 }
 
 
@@ -75,6 +82,11 @@ def update_interval(options: Mapping[str, Any]) -> timedelta:
     return timedelta(hours=hours)
 
 
+# Languages with their own strings; any other HA language falls back to English.
+LANGUAGES = ("en", "ro", "hu")
+
+
 def lang(language: str | None) -> str:
-    """Pick "ro" or "en" from the HA language setting."""
-    return "ro" if (language or "").lower().startswith("ro") else "en"
+    """Pick "ro", "hu" or "en" from the HA language setting."""
+    code = (language or "").lower()[:2]
+    return code if code in LANGUAGES else "en"
